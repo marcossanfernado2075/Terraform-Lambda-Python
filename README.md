@@ -1,1 +1,1 @@
-# Terraform-Lambda-Python
+# Terraform-Lambda-Python2
