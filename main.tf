@@ -17,7 +17,7 @@ resource "aws_iam_role" "iam_lambda" {
     Statement = [{
       Action    = "sts:AssumeRole"
       Effect    = "Allow"
-      Principal = { Service = "https://amazonaws.com" }
+      Principal = { Service = "lambda.amazonaws.com" }
     }]
   })
 }
@@ -38,8 +38,16 @@ resource "aws_lambda_function_url" "url_publica" {
   authorization_type = "NONE"
 }
 
+# 4.1 Permite que cualquiera pueda invocar la URL pública (necesario para curl)
+resource "aws_lambda_permission" "url_publica_permiso" {
+  statement_id           = "AllowPublicFunctionURL"
+  action                 = "lambda:InvokeFunctionUrl"
+  function_name          = aws_lambda_function.mi_lambda.function_name
+  principal              = "*"
+  function_url_auth_type = "NONE"
+}
+
 # 5. Exporta la URL para que GitHub Actions la lea
 output "lambda_url" {
   value = aws_lambda_function_url.url_publica.function_url
 }
-
